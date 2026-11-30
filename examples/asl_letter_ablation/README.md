@@ -75,6 +75,40 @@ All runs use the identical 110 validation image paths, 12 ground-truth letters, 
 - **Uncertainty:** a paired percentile bootstrap resampling the 101 apparent source-name groups with replacement (20,000 replicates; seed 117, 32-bit LCG with multiplier 1664525 and increment 1013904223) gives an approximate 95% interval of −14.9 to +4.5 percentage points for the equal-group-weighted 25%-crop minus full-frame accuracy difference. It includes zero. This is exploratory because groups may not be independent and the margin was selected on validation. The data do not establish a reliable advantage or disadvantage on new images.
 - Next steps: audit source identities across splits, evaluate a prespecified crop/fallback condition on independent source groups, and verify performance on new signers and backgrounds. No held-out test result is claimed.
 
+## Expanded evaluation (all 791 usable images)
+
+Following the TA's feedback, we fixed the crop margin at 25% (selected on validation), then ran both methods on the remaining splits. The split called "train" was never used to train or fine-tune the classifier. All figures below use real saved predictions; fallback is a retrospective combination of those predictions, not a separately executed pipeline.
+
+| Split | N | Full frame | 25% crop | Calculated fallback | Detection failures |
+|---|---:|---:|---:|---:|---:|
+| Validation | 110 | 50 (45.45%) | 46 (41.82%) | 56 (50.91%) | 21 |
+| Test | 116 | 55 (47.41%) | 51 (43.97%) | 58 (50.00%) | 19 |
+| Train | 565 | 255 (45.13%) | 235 (41.59%) | 284 (50.27%) | 127 |
+| All | 791 | 360 (45.51%) | 332 (41.97%) | 398 (50.32%) | 167 (21.11%) |
+
+On the same 624 successfully detected images, crop accuracy was 332/624 (53.21%) versus 294/624 (47.12%) for full frame. Full frame correctly classified 66 of the 167 missed detections. The fallback chooses the saved full-frame prediction only when detection failed.
+
+### Source-group audit and robustness
+
+Grouping basenames before `.rf.` identifies 327 apparent source-name groups across 791 images: 95 singletons and 232 groups of three. 143 groups span multiple splits. 24 test groups and 81 train groups overlap validation groups, so the named test split is not fully source-disjoint. These are filename-based proxies, not verified original-image identities. No signer or background independence is established.
+
+Equal weighting of all 327 groups gives full frame 46.08%, crop 43.63%, fallback 51.17%. A paired 20,000-replicate percentile group bootstrap (NumPy default_rng seed 117; resample group means with replacement; processing order validation, test, train, all, new images, new groups, test new groups) gives a 95% interval of −6.93 to +2.04 percentage points for crop minus baseline, and +1.43 to +8.77 points for fallback minus baseline.
+
+Excluding every apparent source-name group represented in validation leaves 520 additional images in 226 groups. Raw accuracy is 229/520 (44.04%) full frame, 215/520 (41.35%) crop and 254/520 (48.85%) fallback. Equal group weighting gives 44.99%, 43.22%, and 49.85%, respectively; paired group-bootstrap 95% intervals are −6.93 to +3.24 points for crop minus baseline and +0.88 to +9.00 points for fallback minus baseline. This supports further evaluation of the fallback, not a generalization claim about new signers/backgrounds or a guarantee of statistical independence.
+
+### Reproduce the additional runs
+
+From `examples/asl_letter_ablation/` after the original setup:
+
+```bash
+for split in test train; do
+  python scripts/evaluate.py --split "$split" --method full --output "results/baseline_${split}.json"
+  python scripts/evaluate.py --split "$split" --method crop --crop-margin 0.25 --output "results/crop_${split}.json"
+done
+```
+
+The eight additional JSON/CSV outputs are under `examples/asl_letter_ablation/results/`: [baseline_test.json](results/baseline_test.json), [crop_test.json](results/crop_test.json), [baseline_train.json](results/baseline_train.json), [crop_train.json](results/crop_train.json) and corresponding `_predictions.csv` files. The seven-margin sweep remains validation-only.
+
 ## Provenance and attribution
 
 This fork retains the official Google sample repository and license. The ASL-specific classifier integration, evaluation, data tools, tests, and notebook are added in this subdirectory; see [CONTRIBUTION.md](CONTRIBUTION.md) for a file-by-file inventory. The classifier weights and public ASL dataset are independently sourced from the links above and downloaded at runtime. ChatGPT was used to assist code scaffolding and documentation; real inference and accuracy results must be independently executed.
