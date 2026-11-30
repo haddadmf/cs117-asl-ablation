@@ -40,7 +40,10 @@ python scripts/download_data.py
 python scripts/prepare_dataset.py
 python scripts/smoke_test.py --check-crops --output results/smoke_test.txt
 python scripts/evaluate.py --split val --method full --output results/baseline_val.json
-python scripts/evaluate.py --split val --method crop --output results/crop_val.json
+python scripts/evaluate.py --split val --method crop --crop-margin 0.25 --output results/crop_val.json
+for margin in 000 010 020 030 040 050; do
+  python scripts/evaluate.py --split val --method crop --crop-margin "$(python -c "print(int('$margin') / 100)")" --output "results/crop_margin_${margin}_val.json"
+done
 python scripts/report_results.py
 ```
 
