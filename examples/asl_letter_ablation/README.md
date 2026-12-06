@@ -1,3 +1,5 @@
+> **Final submission:** See the [repository-root README](../../README.md) for the canonical setup, result paths, final analysis and contributions. This document retains historical project notes.
+
 # ASL fingerspelling — automatic hand-crop ablation
 
 This experiment extends the official [MediaPipe samples](https://github.com/google-ai-edge/mediapipe-samples) fork with a still-image classification study. **All upstream sample files remain unchanged.** The new code lives under `examples/asl_letter_ablation/`.

@@ -53,7 +53,7 @@ python scripts/download_data.py
 python scripts/prepare_dataset.py
 ```
 
-In Colab, clone then install the root requirements in a fresh Python 3.11/3.12 runtime and restart if necessary; enter E. Commands below assume E as the working directory. Dataset and checkpoints are public, downloaded automatically; output paths use the top-level results/. The 12 labels are A B C D E F L O R S V Y; all 26 model outputs remain enabled. Detection failures count as wrong.
+In Colab, clone then install the root requirements in a fresh Python 3.11/3.12 runtime and restart if necessary; enter E. Commands below assume E as the working directory. Dataset and checkpoints are public, downloaded automatically (the Waikato VOC archive is listed as 23 MB; the model card lists approximately 15.6 MB of weights). output paths use the top-level results/. The 12 labels are A B C D E F L O R S V Y; all 26 model outputs remain enabled. Detection failures count as wrong.
 
 Quick real-inference check (three examples; not benchmark accuracy), or one image per letter for a short pair:
 
@@ -108,7 +108,7 @@ Each result below links to its producing command and saved output; commands run 
 | Slide 5 validation sweep figure | `analysis` | [validation_sweep.csv](results/validation_sweep.csv), [validation_accuracy.svg](results/validation_accuracy.svg) |
 | Slides 3, 5–7 expanded table, conditional accuracy, fallback, bootstrap | `analysis` | [expanded_analysis.json](results/expanded_analysis.json), [expanded_table.csv](results/expanded_table.csv) |
 | Slides 6–7 duplicate audit and 520-image sensitivity analysis | `analysis` | [source_group_audit.csv](results/source_group_audit.csv), [expanded_analysis.json](results/expanded_analysis.json) |
-| Slide 7 representative failure examples | `analysis`; optional `python scripts/analyze_final.py --results ../../results --image-root .` | [failure_examples.csv](results/failure_examples.csv); optional generated failure_examples.png |
+| Slide 7 representative failure examples | `analysis`; optional `python scripts/analyze_final.py --results ../../results --image-root .` | [failure_examples.csv](results/failure_examples.csv); [original slide photo thumbnails](results/presentation_failure_examples.jpg); optional generated failure_examples.png |
 | Integration check | `python scripts/smoke_test.py --check-crops --output ../../results/smoke_test.txt` | [smoke_test.txt](results/smoke_test.txt) |
 
 | Split | N | Full frame | 25% crop | Calculated fallback |
@@ -121,4 +121,4 @@ Each result below links to its producing command and saved output; commands run 
 
 MediaPipe missed 167/791 (21.11%); full frame classified 66 of these correctly. Among the same 624 detected images, crop got 332 (53.21%) and baseline 294 (47.12%). Fallback is computed from saved predictions, not independently executed. The filename audit groups basenames before .rf.: 327 apparent source groups, 143 spanning splits, 95 singletons and 232 triplets. Excluding validation groups leaves 520 images in 226 groups. The presentation's original approximate bootstrap interval was −6.9 to +2.0 points; the checked-in deterministic bootstrap (20,000 replicates, seed 117 reset per subset, sorted groups, explicit LCG) gives −6.83 to +1.94 points for crop minus baseline, and +1.53 to +8.66 points for fallback minus baseline. Small differences in bootstrap endpoints reflect resampling variation; the conclusion is unchanged. Group identity is not verified; no signer/background independence can be claimed; 25% was selected on validation.
 
-The optional failure panel uses verified example rows (C11 missed, D24→F, C0→G), representative of slide 7; exact original photo identities were not independently confirmed. No video was supplied for review; add any additional video-only results to this table. Before submission, run fresh-clone inference on a teammate's different machine, verify external links from a logged-out browser, and confirm all presentation assignments in CONTRIBUTIONS.md.
+The optional failure panel uses verified example rows (C11 missed, D24→F, C0→G), representative of slide 7; exact original photo identities were not independently confirmed. The original slide photo thumbnails are preserved separately from the verified representative rows. No video was supplied for review; add any additional video-only results to this table. Before submission, run fresh-clone inference on a teammate's different machine, verify external links from a logged-out browser, and confirm all presentation assignments in CONTRIBUTIONS.md.
