@@ -1,4 +1,5 @@
-# Python 3.11/3.12; proposed pinned environment, not original Colab lock.
+# Pinned environment verified on Python 3.12.13 / Tesla T4 (Dec 6, 2026).
+# Python 3.11 also supported by these package versions; see README for Colab setup.
 torch==2.5.1
 torchvision==0.20.1
 transformers==4.48.3

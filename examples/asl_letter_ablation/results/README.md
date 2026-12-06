@@ -1,10 +1,5 @@
-# Measured experiment outputs
+# Original measured experiment outputs
 
-Actual model runs will produce:
+This directory contains the original JSON and per-image CSV files from all twelve inference runs, plus the smoke test and two-condition validation summary. The final submission evidence (including derived tables, chart, failure examples and bootstrap analysis) is in the [root results directory](../../../results/). See the [root README](../../../README.md) for commands.
 
-- `baseline_val.json` and `baseline_val_predictions.csv`: full-frame validation accuracy and per-image predictions.
-- `crop_val.json` and `crop_val_predictions.csv`: automatic hand-crop accuracy on the same images.
-- `main_table.csv`: side-by-side comparison from real output files.
-- `smoke_test.txt`: classification and hand detection for a few real hand-sign images.
-
-There is no measured accuracy committed yet; never use numbers from the mock unit tests as experiment results.
+Background-specific accuracy was not evaluated. The two-condition table uses N/A for those fields; mock unit-test results are not experimental measurements.

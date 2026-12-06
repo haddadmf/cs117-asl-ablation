@@ -13,16 +13,17 @@ This directory is the **newly added ASL experiment** relative to the upstream `g
 | `scripts/evaluate.py` | Runs both inference conditions and saves JSON and per-photo CSV. |
 | `scripts/smoke_test.py` | Verifies classifier and cropper on genuine hand-sign photos. |
 | `scripts/report_results.py` | Generates the baseline-versus-crop comparison table from measured JSON. |
+| `scripts/analyze_final.py` | Regenerates the final sweep, tables, matched-subset metrics, source-group audit, bootstrap and representative failure figures. |
 | `scripts/make_background_sheet.py` | Generates a background annotation CSV for manual review. |
 | `scripts/apply_background_sheet.py` | Applies the manually reviewed background labels to the manifest. |
 | `tests/test_evaluation.py` | Tests JSON/CSV output consistency with mock inference, not measured accuracy. |
 | `tests/test_manifest.py` | Tests extraction of a manifest from VOC-style images/labels. |
 | `tests/test_metrics.py` | Tests accuracy and crop-box computation rules. |
-| `notebooks/ASL_Ablation_Colab.ipynb` | Reproducible Colab workflow for real baseline and crop evaluations. |
-| `requirements.txt` | Declares Python dependencies. |
+| `notebooks/ASL_Ablation_Colab.ipynb` | Full Colab reproduction of all twelve evaluations, exact comparison and statistical analysis. |
+| `requirements.txt` | References verified pinned dependencies in the root requirements file. |
 | `.gitignore` | Prevents accidentally committing datasets, downloaded models, and caches. |
-| `results/README.md` | Identifies expected measured output files and guards against estimated numbers. |
+| `results/README.md` | Describes historical measured outputs and points to the root final evidence. |
 | `README.md` | Explains the question, evaluation protocol, setup, limitations, and attribution. |
-| `CONTRIBUTIONS.md` | Links to this same file-level inventory. |
+| `CONTRIBUTIONS.md` | Links to the root team contribution record. |
 
 **External components:** Google MediaPipe code remains part of the upstream fork; EfficientNet-B0 weights and the public ASL dataset are separately downloaded. The project-specific code was developed as a new experiment, with AI assistance for scaffolding and writing. No mock/unit-test output is presented as a measured accuracy result.
