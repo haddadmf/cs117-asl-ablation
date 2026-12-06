@@ -35,7 +35,7 @@ The upstream MediaPipe fork layout is retained. E below is `examples/asl_letter_
 | [Transformers](https://huggingface.co/docs/transformers/), [PyTorch](https://pytorch.org/docs/stable/index.html), [Pillow](https://pillow.readthedocs.io/) | Inference/tensor/image-processing dependencies, not copied into src. |
 | [ChatGPT](https://chatgpt.com/) | Substantial assistance writing/scaffolding functions in E/src/asl_project/{inference,crop,metrics}.py, E/scripts/ (download, prepare, evaluate, smoke, report, background tools, final analysis), E/tests/, Colab notebook, analysis and documentation. Team independently ran real inference. |
 
-No upstream MediaPipe source file was modified. Team should confirm any additional external tutorials used and individual attributions.
+No upstream MediaPipe source file was modified.
 
 ## Setup and experiments
 Python 3.11/3.12, GPU optional. Pins are the environment verified in a fresh Colab run on December 6, 2026 (Python 3.12.13, Tesla T4, TensorFlow removal as described below), not a recovered historical Colab lockfile. From a terminal:
