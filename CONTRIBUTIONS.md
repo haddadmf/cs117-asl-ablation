@@ -11,12 +11,12 @@ Based on the submitted check-in and actual commits. The planned margin assignmen
 ## Dommenick Lacuata
 - Ran 10% validation crop and investigated letter-level results as described in the check-in; [fd45d56](https://github.com/haddadmf/cs117-asl-ablation/commit/fd45d5660e92a550011363326c7730ade021902b).
 - Added 30% and 50% validation runs; [d23548f](https://github.com/haddadmf/cs117-asl-ablation/commit/d23548fe1be19ff31cb5835b89dfa71b6ed5ee91). Results: results/crop_margin_010_val.json, crop_margin_030_val.json, crop_margin_050_val.json and prediction CSVs.
-- Presentation: exact slides to be confirmed by team.
+- Presentation: slides 4-5 (what we did and results).
 
 ## William Chen
 - Ran 40% crop and investigated detector failures as described in check-in; [b22113b](https://github.com/haddadmf/cs117-asl-ablation/commit/b22113be703147748fd1d3170d3ebc5d94f21f6f).
 - Added 0% and 20% validation runs; [331c09c](https://github.com/haddadmf/cs117-asl-ablation/commit/331c09c11425f58f015add529c02406063e04c3d). Results: results/crop_margin_000_val.json, crop_margin_020_val.json, crop_margin_040_val.json and prediction CSVs.
-- Presentation: exact slides to be confirmed by team.
+- Presentation: slides 1-3 (introduction, question, data and baseline).
 
 ## AI assistance
 ChatGPT helped with planning, dataset research, substantial code scaffolding/functions in project-specific Python source modules, scripts, tests, notebook, analysis, documentation and presentation revisions. Team executed actual inference in Colab and supplied measured outputs. Mock tests and AI estimates are not measured results.
