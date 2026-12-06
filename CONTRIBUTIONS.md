@@ -1,6 +1,6 @@
 # Contributions — Team 3
 
-Based on the submitted check-in and actual commits. The planned margin assignments changed; the commits below record completed runs. The team must review this record and confirm remaining speaking assignments.
+Based on the submitted check-in and actual commits. The planned margin assignments changed; the commits below record completed runs.
 
 ## Matthew Haddad
 - Added the ASL experiment: classifier integration, crop/evaluation/metrics pipeline, dataset preparation, Colab notebook and tests, with ChatGPT code assistance; [c11a704](https://github.com/haddadmf/cs117-asl-ablation/commit/c11a704f35185b9e66862ee8ed9f3e1f2e8c2d50).
