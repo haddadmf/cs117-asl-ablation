@@ -1,0 +1,4 @@
+image,label,baseline_prediction,crop_prediction,detection_failed
+data/raw/asl_letters_voc/voc/C11_jpg.rf.34fb9796ca851b3ee71f5192d7282bc3.jpg,C,C,,True
+data/raw/asl_letters_voc/voc/D24_jpg.rf.6febc371f35b6c99a7426f51e9e7f95f.jpg,D,F,F,False
+data/raw/asl_letters_voc/voc/C0_jpg.rf.3a02e62f278a8a5df84948f70bbe7869.jpg,C,G,G,False

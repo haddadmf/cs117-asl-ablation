@@ -1,0 +1,7 @@
+split,n,baseline_pct,crop_pct,fallback_pct,detection_failures,detected_baseline_pct,detected_crop_pct
+validation,110,45.45,41.82,50.91,21,44.94,51.69
+test,116,47.41,43.97,50,19,49.48,52.58
+train,565,45.13,41.59,50.27,127,47.03,53.65
+all,791,45.51,41.97,50.32,167,47.12,53.21
+new_source_groups,520,44.04,41.35,48.85,110,46.34,52.44
+test_new_source_groups,89,44.94,43.82,49.44,16,47.95,53.42
