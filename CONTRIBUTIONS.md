@@ -19,4 +19,4 @@ Based on the submitted check-in and actual commits. The planned margin assignmen
 - Presentation: slides 1-3 (introduction, question, data and baseline).
 
 ## AI assistance
-ChatGPT helped with planning, dataset research, substantial code scaffolding/functions in project-specific Python source modules, scripts, tests, notebook, analysis, documentation and presentation revisions. Team executed actual inference in Colab and supplied measured outputs. Mock tests and AI estimates are not measured results.
+ChatGPT helped with planning, dataset research, scripts, notebook, and analysis. Team executed inference in Colab, analyzed results, supplied measured outputs, and prepared the presentation.
