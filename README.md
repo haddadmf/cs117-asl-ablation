@@ -53,7 +53,7 @@ python scripts/download_data.py
 python scripts/prepare_dataset.py
 ```
 
-In Colab, clone then install the root requirements in a fresh Python 3.11/3.12 runtime and restart if necessary; enter E. Commands below assume E as the working directory. Dataset and checkpoints are public, downloaded automatically (the Waikato VOC archive is listed as 23 MB; the model card lists approximately 15.6 MB of weights). output paths use the top-level results/. The 12 labels are A B C D E F L O R S V Y; all 26 model outputs remain enabled. Detection failures count as wrong.
+In Colab, open Runtime > Change runtime type, select a Python 3.12 runtime version (2026.07 or 2026.04 if available), optionally select T4 GPU, and verify `python --version` before installing. The default Python 3.13 runtime is incompatible with pinned torchvision 0.20.1 and MediaPipe 0.10.21. Clone then install the root requirements in that fresh runtime, restart if necessary, and enter E. See [Colab runtime versions](https://research.google.com/colaboratory/runtime-version-faq.html). Commands below assume E as the working directory. Dataset and checkpoints are public, downloaded automatically (the Waikato VOC archive is listed as 23 MB; the model card lists approximately 15.6 MB of weights). output paths use the top-level results/. The 12 labels are A B C D E F L O R S V Y; all 26 model outputs remain enabled. Detection failures count as wrong.
 
 Quick real-inference check (three examples; not benchmark accuracy), or one image per letter for a short pair:
 
