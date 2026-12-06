@@ -7,6 +7,7 @@ The twelve original inference JSONs and per-image CSVs are copied unchanged from
 - `source_group_audit.csv`: apparent source filename groups and cross-split overlap.
 - `failure_examples.csv`: verified example image paths and predictions. The original presentation thumbnails are preserved in `presentation_failure_examples.jpg`; the analysis command with `--image-root .` recreates a labeled representative photo panel.
 - `main_table.csv`: legacy two-condition validation summary. N/A denotes unmeasured background-specific accuracy (or an inapplicable detection metric).
+- `reproduction_comparison.csv`: recorded accuracy and exact prediction comparison for all twelve runs, transcribed from the successful Colab output; the notebook regenerates it directly.
 - `smoke_test.txt`: real-image integration check, not a benchmark.
 
 The full Colab rerun on December 6, 2026 reproduced all twelve accuracies, image-level predictions and detection outcomes exactly, as well as the aggregate analysis. Fallback is a calculation from paired measured predictions, not a separate inference run.

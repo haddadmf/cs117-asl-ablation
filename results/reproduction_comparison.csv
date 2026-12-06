@@ -1,0 +1,13 @@
+Experiment,Original accuracy,Reproduced accuracy,Accuracy matches,Predictions match
+baseline_test,47.41,47.41,True,True
+baseline_train,45.13,45.13,True,True
+baseline_val,45.45,45.45,True,True
+crop_margin_000_val,36.36,36.36,True,True
+crop_margin_010_val,40.0,40.0,True,True
+crop_margin_020_val,38.18,38.18,True,True
+crop_margin_030_val,40.91,40.91,True,True
+crop_margin_040_val,36.36,36.36,True,True
+crop_margin_050_val,36.36,36.36,True,True
+crop_test,43.97,43.97,True,True
+crop_train,41.59,41.59,True,True
+crop_val,41.82,41.82,True,True
